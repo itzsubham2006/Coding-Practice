@@ -1,39 +1,39 @@
-// import simpleGit from "simple-git";
-// import jsonfile from "jsonfile";
-// import moment from "moment";
+import simpleGit from "simple-git";
+import jsonfile from "jsonfile";
+import moment from "moment";
 
-// const git = simpleGit();
-// const path = "./data.json";
+const git = simpleGit();
+const path = "./data.json";
 
-// const makeCommit = async () => {
-//   // Set the commit date to 4 July 2026
-//   const date = moment("2026-07-04T12:00:00");
+const makeCommits = async () => {
+  let date = moment("2026-08-07T12:00:00");
+  const endDate = moment("2026-09-07T12:00:00");
 
-//   const data = {
-//     date: date.format(),
-//     message: "GitHub contribution"
-//   };
+  while (date.isSameOrBefore(endDate, "day")) {
+    const data = {
+      date: date.format(),
+      message: "Git commit"
+    };
 
-//   // Write data to the file
-//   await jsonfile.writeFile(path, data, {
-//     spaces: 2
-//   });
+    await jsonfile.writeFile(path, data, {
+      spaces: 2
+    });
 
-//   // Stage the file
-//   await git.add(path);
+    await git.add(path);
 
-//   // Create the commit with the specified date
-//   await git.commit(
-//     `Commit on ${date.format("YYYY-MM-DD")}`,
-//     {
-//       "--date": date.format()
-//     }
-//   );
+    await git.commit(
+      `Commit on ${date.format("YYYY-MM-DD")}`,
+      {
+        "--date": date.format()
+      }
+    );
 
-//   // Push to GitHub
-//   await git.push();
+    console.log(`Commit created: ${date.format("YYYY-MM-DD")}`);
 
-//   console.log("Commit created successfully!");
-// };
+    date.add(1, "day");
+  }
 
-// makeCommit().catch(console.error);
+  console.log("All commits created successfully!");
+};
+
+makeCommits().catch(console.error);
