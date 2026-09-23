@@ -1,9 +1,9 @@
-import User from "./src/user";
+import User from "./user";
 
 function App18(){
-    let name = "Subham Pathak";
+  
     let userObject = {
-        name : "Subham Pathak",
+      
         age : 19,
         address : "Rowta",
         Course : "B.Tech"

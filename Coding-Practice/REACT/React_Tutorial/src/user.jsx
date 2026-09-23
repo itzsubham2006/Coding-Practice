@@ -1,4 +1,4 @@
-function User({name, age, address, Course}){
+function User({name="User", age=18, address, Course}){
 
     console.log(name);
 
